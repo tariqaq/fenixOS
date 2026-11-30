@@ -43,6 +43,14 @@ Apps come from the registry (`registry/`, rules in `docs/registry.md`). Adding a
 
 **Make an app:** unzip `fenixos-app-template.zip` (source: `templates/app/`) into a new repo under `github.com/tariqaq/`, open Claude Code there and describe the app. The zip holds the agent rules, a one-file developer guide (`docs/fenixos/dev-guide.md`: the board, the PC app, the `fenix` CLI, the dev loop), the format, design, PC-half and registry guides, a working starter app (board screen, Rust PC half, manifest) and the build, test and release tools.
 
+## Security boundaries and verification
+
+**Firmware publisher trust.** The board checks a firmware package's SHA-256, ECDSA P-256 signature and embedded version before activating it. The public key compiled into the firmware defines the trusted signer; protecting the matching private key is part of the release process. A valid signature authorizes an image from that signer and does not establish that the image is free of defects. USB reflashing and physical access need a separate security assessment. Package format, trial boot, rollback and downgrade rules are in [docs/ota.md](docs/ota.md).
+
+**Installed apps.** An app's PC half is a Windows executable running with the user's access; an `elevated` app requests administrator rights through UAC. Review the app's source, publisher and declared permissions before installing it. The job object used for ordinary PC halves handles process cleanup; it does not provide an application security sandbox. See [registry checks and permissions](docs/registry.md) and [the PC-half protocol](docs/sidecars.md).
+
+**Verification scope.** The [November code audit](docs/audit-2026-11.md) records the project's checks and fixes. [OTA measurements](docs/ota.md#measured-2026-11-02-com9-8-gb-card-test-builds-labelled-0122-to-0128-115-mb-image) describe a particular board, card, image and test-build setup. Treat those measurements in that context; the commands below provide the starting point for reproducing checks on another setup.
+
 ## Build from source
 
 Versions and every command are in `docs/toolchain.md`. In short:
