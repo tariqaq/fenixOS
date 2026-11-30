@@ -6,6 +6,13 @@ Legend: `[x]` done, `[~]` in progress, `[!]` blocked, `[ ]` to do.
 
 Progress rule: update this file after every step (done / in progress / blocked + notes), so a cut-off session resumes exactly here. Each phase: acceptance check, docs, stale sweep, commit + pull --rebase + push.
 
+## Documentation clarification completed 2026-11-30
+
+- [x] Scope: explain the firmware signing-key trust boundary, ordinary/elevated PC helper execution and the context of existing verification/measurements.
+- [x] Check statements against OTA validation, helper spawning, registry and audit documentation; preserve implementation and build instructions.
+- [x] Add the concise README section; review the README-only diff and verify exact default-branch content after PR #2 merged as `caf67149d09eb030981ce13dd4bc48a2d55aeb8d`.
+- [x] Record completion here after the README merge, preserving published history. No code, firmware, release, license or new test result changed; no runtime tests were required for this documentation clarification.
+
 ## Done
 
 Phase 0-2 (2026-10-29): repo setup, finding checks, v0.1 discovery and design (`ideas.md`, `DESIGN.md`, `docs/PLAN.md`).
